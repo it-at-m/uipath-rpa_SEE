@@ -1,0 +1,417 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Word_Serienbrief_erstellen" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/word" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_int_ExcelIndex" Type="InArgument(x:Object)" />
+    <x:Property Name="in_str_Anrede1" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_Nachname" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_Titel" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_Anrede2" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_DSTLangAlt" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_DSTKurzAlt" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_Stellennr" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_DSTKurzNeu" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_DSTLangNeu" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_OutputPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_Email" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_WordTemplate" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_DataPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_Vorname" Type="InArgument(x:String)" />
+    <x:Property Name="in_str_ExcelRow" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Word_Serienbrief_erstellen.in_str_Anrede1>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_Anrede1>
+  <this:Word_Serienbrief_erstellen.in_str_Nachname>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_Nachname>
+  <this:Word_Serienbrief_erstellen.in_str_Titel>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_Titel>
+  <this:Word_Serienbrief_erstellen.in_str_Anrede2>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_Anrede2>
+  <this:Word_Serienbrief_erstellen.in_str_DSTLangAlt>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_DSTLangAlt>
+  <this:Word_Serienbrief_erstellen.in_str_DSTKurzAlt>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_DSTKurzAlt>
+  <this:Word_Serienbrief_erstellen.in_str_Stellennr>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_Stellennr>
+  <this:Word_Serienbrief_erstellen.in_str_DSTKurzNeu>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_DSTKurzNeu>
+  <this:Word_Serienbrief_erstellen.in_str_DSTLangNeu>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_DSTLangNeu>
+  <this:Word_Serienbrief_erstellen.in_str_OutputPath>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_OutputPath>
+  <this:Word_Serienbrief_erstellen.in_str_Email>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_Email>
+  <this:Word_Serienbrief_erstellen.in_str_WordTemplate>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_WordTemplate>
+  <this:Word_Serienbrief_erstellen.in_str_DataPath>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_DataPath>
+  <this:Word_Serienbrief_erstellen.in_str_Vorname>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_Vorname>
+  <this:Word_Serienbrief_erstellen.in_str_ExcelRow>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Word_Serienbrief_erstellen.in_str_ExcelRow>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Word_Serienbrief_erstellen_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Word</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>UiPath.Word.Activities</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.Word</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Word_Serienbrief_erstellen" sap:VirtualizedContainerService.HintSize="946,4805" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_WordTemplatePath" />
+      <Variable x:TypeArguments="x:String" Name="str_Final_PDF_Path" />
+      <Variable x:TypeArguments="x:String" Name="str_FinalFolderPath" />
+      <Variable x:TypeArguments="x:String" Name="str_prefix" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="574,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[in_int_ExcelIndex.ToString + &quot;: Serienbrief erstellen in Word gestartet&quot;]" />
+    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="574,242" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_15">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[str_prefix]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_str_ExcelRow.PadLeft(4, "0"c)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_14">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[str_FinalFolderPath]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_str_OutputPath +str_prefix + "_" + in_str_Anrede2 + "_" + in_str_Email]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_13">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[str_WordTemplatePath]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_str_DataPath + in_str_WordTemplate]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_12">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[str_Final_PDF_Path]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[str_FinalFolderPath + "\Umsetzungsschreiben_Flamingo_Abdruck"]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="574,113" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[str_FinalFolderPath]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="574,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Verwendete Word Vorlage: &quot; + str_WordTemplatePath]" />
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="574,4077" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <p:WordApplicationScope SensitivityLabel="{x:Null}" AutoSave="False" CreateNewFile="False" DisplayName="Word Application Scope" FilePath="[str_WordTemplatePath]" sap:VirtualizedContainerService.HintSize="572,2982" sap2010:WorkflowViewState.IdRef="WordApplicationScope_1" SensitivityOperation="None">
+          <p:WordApplicationScope.Body>
+            <ActivityAction x:TypeArguments="ui:WordDocument">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="ui:WordDocument" Name="WordDocumentScope" />
+              </ActivityAction.Argument>
+              <Sequence sap:VirtualizedContainerService.HintSize="538,2872" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence DisplayName="Ausführen_1" sap:VirtualizedContainerService.HintSize="504,2812" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="sd:DataTable" Name="dtStatus" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Anrede in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_1" Replace="[in_str_Anrede1.Trim]" ReplaceAll="True" Search="{}{Anrede1}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Anrede2 in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_5" Replace="[in_str_Anrede2.Trim]" ReplaceAll="True" Search="{}{Anrede2}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Nachname in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_3" Replace="[in_str_Nachname.Trim]" ReplaceAll="True" Search="{}{Nachname}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Nachname in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_16" Replace="[in_str_Vorname.Trim]" ReplaceAll="True" Search="{}{Vorname}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <If Condition="[in_str_Titel Is Nothing OrElse in_str_Titel = &quot;&quot;]" sap:VirtualizedContainerService.HintSize="470,637" sap2010:WorkflowViewState.IdRef="If_1">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,249" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Nachname in Document" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="WordReplaceText_15" Replace="[in_str_Titel.Trim]" ReplaceAll="True" Search="{}{Titel}">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </p:WordReplaceText>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,249" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Nachname in Document" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="WordReplaceText_17" Replace="[in_str_Titel.Trim + &quot; &quot;]" ReplaceAll="True" Search="{}{Titel}">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </p:WordReplaceText>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Ausschuettung in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_6" Replace="[in_str_DSTLangAlt.Trim]" ReplaceAll="True" Search="{}{DST-Lang_Alt}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Grund1 in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_7" Replace="[in_str_DSTKurzAlt.Trim]" ReplaceAll="True" Search="{}{DST-Kurz_Alt}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Grund2 in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_11" Replace="[in_str_Stellennr.Trim]" ReplaceAll="True" Search="{}{Stellennr}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace Grund 3 in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_12" Replace="[in_str_DSTLangNeu.Trim]" ReplaceAll="True" Search="{}{DST-Lang_Neu}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordReplaceText Found="{x:Null}" DisplayName="Replace ausgezahlt_mit in Document" sap:VirtualizedContainerService.HintSize="470,198" sap2010:WorkflowViewState.IdRef="WordReplaceText_8" Replace="[in_str_DSTKurzNeu.Trim]" ReplaceAll="True" Search="{}{DST-Kurz_Neu}">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p:WordReplaceText>
+                  <p:WordExportToPdf DisplayName="Save Document as PDF" FilePath="[str_Final_PDF_Path + &quot;.pdf&quot;]" sap:VirtualizedContainerService.HintSize="470,144" sap2010:WorkflowViewState.IdRef="WordExportToPdf_2" ReplaceExisting="False" />
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="470,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Excel Zeile: &quot; + in_int_ExcelIndex.ToString + &quot; abgeschlossen&quot;]" />
+                </Sequence>
+              </Sequence>
+            </ActivityAction>
+          </p:WordApplicationScope.Body>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </p:WordApplicationScope>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="784,23.2" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="572,573" sap2010:WorkflowViewState.IdRef="Sequence_36">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="538,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Excel Index: &quot; + in_int_ExcelIndex.ToString + &quot; hat einen Fehler in Word: &quot; + exception.Message.ToString]" />
+              <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="538,167" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="WINWORD" />
+              <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="538,123" sap2010:WorkflowViewState.IdRef="Delay_1" />
+              <Rethrow sap:VirtualizedContainerService.HintSize="538,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Endlich" sap:VirtualizedContainerService.HintSize="572,341" sap2010:WorkflowViewState.IdRef="Sequence_38">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="538,167" sap2010:WorkflowViewState.IdRef="KillProcess_2" ProcessName="WINWORD" />
+          <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="538,114" sap2010:WorkflowViewState.IdRef="Delay_2" />
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>
